@@ -20,7 +20,7 @@ test('loads the landing page without browser errors', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('ODE · Open Data Ensemble');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Good data.From the field.Offline.',
+    'A symphony of data instruments to support your data collection and analysis.',
   );
   await expect(
     page.getByRole('navigation', { name: 'Main navigation' }),
@@ -88,15 +88,13 @@ test('demo completes the offline collection and simulated sync flow', async ({
 
 test('dialog closes with Escape and restores scrolling', async ({ page }) => {
   await page.goto('/');
-  await page
-    .getByRole('button', { name: 'Try the offline field observation demo' })
-    .click();
+  await page.getByRole('button', { name: 'See how it works' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(
     page.getByRole('button', {
-      name: 'Try the offline field observation demo',
+      name: 'See how it works',
     }),
   ).toBeFocused();
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
@@ -130,14 +128,14 @@ test('all internal navigation links have real targets', async ({ page }) => {
     );
   expect(broken).toEqual([]);
   await expect(
-    page.getByRole('link', { name: 'Get started with ODE' }),
+    page.getByRole('link', { name: 'Check out the documentation' }),
+  ).toHaveAttribute('href', 'https://opendataensemble.org/docs');
+  await expect(
+    page.getByRole('link', { name: 'Explore Documentation' }),
   ).toHaveAttribute(
     'href',
-    'https://opendataensemble.org/docs/getting-started',
+    'https://opendataensemble.org/docs/development/quick-start',
   );
-  await expect(
-    page.getByRole('link', { name: 'Get the latest release' }),
-  ).toHaveAttribute('href', 'https://opendataensemble.org/downloads');
 });
 
 test('header, footer, and product links match the docs site', async ({
@@ -706,7 +704,7 @@ test('favicon and touch icons export at their advertised URLs', async ({
 test('testimonial dialog traps focus, locks scrolling, and restores its opener', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/community');
   const opener = page.getByRole('button', { name: 'Share Your Experience' });
   const dialog = page.getByRole('dialog', { name: 'Share Your Experience' });
   await opener.click();
@@ -774,7 +772,7 @@ test('testimonial dialog traps focus, locks scrolling, and restores its opener',
 test('testimonial dialog preserves validation, submission, and persistence', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/community');
   const opener = page.getByRole('button', { name: 'Share Your Experience' });
   const dialog = page.getByRole('dialog', { name: 'Share Your Experience' });
   await opener.click();
@@ -826,7 +824,7 @@ test('testimonial dialog preserves validation, submission, and persistence', asy
 test('testimonial dialog keeps optional details and uploaded photo', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/community');
   await page.getByRole('button', { name: 'Share Your Experience' }).click();
   const dialog = page.getByRole('dialog', { name: 'Share Your Experience' });
   await dialog.getByLabel('Name', { exact: false }).fill('Grace Nakiyemba');

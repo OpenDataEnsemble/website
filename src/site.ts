@@ -11,6 +11,9 @@ export const LINKEDIN = 'https://www.linkedin.com/company/opendataensemble';
 export const TIKTOK = 'https://www.tiktok.com/@opendataensemble';
 export const SECURITY_EMAIL = 'security@opendataensemble.org';
 export const HELLO_EMAIL = 'hello@opendataensemble.org';
+export const COMMUNITY_DAYS_VIDEO = 'https://youtu.be/MUEUKIXG1KY';
+export const NEWSLETTER_FORM =
+  'https://app.kit.com/forms/8427451/subscriptions';
 export const GROUNDBREAKER = 'https://groundbreaker.org/';
 
 export const GITHUB_CONTRIBUTING = `${GITHUB_WEBSITE}/blob/main/CONTRIBUTING.md`;
