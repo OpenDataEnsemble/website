@@ -20,7 +20,7 @@ test('loads the landing page without browser errors', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('ODE · Open Data Ensemble');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'A symphony of data instruments to support your data collection and analysis.',
+    'A symphonyof datainstruments',
   );
   await expect(
     page.getByRole('navigation', { name: 'Main navigation' }),
@@ -56,50 +56,6 @@ test('product tabs work with pointer and keyboard', async ({ page }) => {
   await expect(page.getByRole('tab', { name: '01 Collect' })).toBeFocused();
 });
 
-test('demo completes the offline collection and simulated sync flow', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'See how it works' }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('Nothing is stored or sent to a server.');
-  await page.getByLabel('Habitat type').selectOption('Wetland');
-  await page
-    .getByLabel('Field notes')
-    .fill('A healthy wetland with new reeds.');
-  await page.getByRole('button', { name: 'Save observation' }).click();
-  await expect(page.getByRole('status')).toHaveText(
-    '1 sample observation queued',
-  );
-  await expect(dialog).toContainText('Wetland');
-  await page.getByRole('button', { name: 'Simulate going online' }).click();
-  await expect(page.getByRole('status')).toHaveText(
-    'Sync complete (simulated)',
-  );
-  await page.getByRole('button', { name: 'Try another observation' }).click();
-  await expect(page.getByLabel('Habitat type')).toHaveValue('Wetland');
-  await page.getByRole('button', { name: 'Close demo' }).click();
-  await expect(dialog).not.toBeVisible();
-  await expect(
-    page.getByRole('button', { name: 'See how it works' }),
-  ).toBeFocused();
-});
-
-test('dialog closes with Escape and restores scrolling', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'See how it works' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).not.toBeVisible();
-  await expect(
-    page.getByRole('button', {
-      name: 'See how it works',
-    }),
-  ).toBeFocused();
-  expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
-});
-
 test('FAQ answers expand and collapse', async ({ page }) => {
   await page.goto('/about');
   const question = page
@@ -128,14 +84,14 @@ test('all internal navigation links have real targets', async ({ page }) => {
     );
   expect(broken).toEqual([]);
   await expect(
-    page.getByRole('link', { name: 'Check out the documentation' }),
-  ).toHaveAttribute('href', 'https://opendataensemble.org/docs');
-  await expect(
-    page.getByRole('link', { name: 'Explore Documentation' }),
+    page.getByRole('link', { name: 'Get started with ODE' }),
   ).toHaveAttribute(
     'href',
-    'https://opendataensemble.org/docs/development/quick-start',
+    'https://opendataensemble.org/docs/getting-started',
   );
+  await expect(
+    page.getByRole('link', { name: 'Get the latest release' }),
+  ).toHaveAttribute('href', 'https://opendataensemble.org/downloads');
 });
 
 test('header, footer, and product links match the docs site', async ({
@@ -503,7 +459,7 @@ test('event gallery photos open in the viewer', async ({ page }) => {
   ).toHaveAttribute('href', '/community/#photo-wall');
 });
 
-test('mobile navigation and demo are usable', async ({ page }) => {
+test('mobile navigation is usable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
@@ -520,14 +476,6 @@ test('mobile navigation and demo are usable', async ({ page }) => {
     path: `${screenshotDirectory}/mobile.png`,
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'See how it works' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: 'Save observation' }).click();
-  await expect(page.getByRole('status')).toHaveText(
-    '1 sample observation queued',
-  );
-  await page.getByRole('button', { name: 'Close demo' }).click();
-  await expect(page.getByRole('dialog')).not.toBeVisible();
 });
 
 test('layouts do not overflow at phone, tablet, or desktop widths', async ({
@@ -704,7 +652,7 @@ test('favicon and touch icons export at their advertised URLs', async ({
 test('testimonial dialog traps focus, locks scrolling, and restores its opener', async ({
   page,
 }) => {
-  await page.goto('/community');
+  await page.goto('/');
   const opener = page.getByRole('button', { name: 'Share Your Experience' });
   const dialog = page.getByRole('dialog', { name: 'Share Your Experience' });
   await opener.click();
@@ -772,7 +720,7 @@ test('testimonial dialog traps focus, locks scrolling, and restores its opener',
 test('testimonial dialog preserves validation, submission, and persistence', async ({
   page,
 }) => {
-  await page.goto('/community');
+  await page.goto('/');
   const opener = page.getByRole('button', { name: 'Share Your Experience' });
   const dialog = page.getByRole('dialog', { name: 'Share Your Experience' });
   await opener.click();
@@ -824,7 +772,7 @@ test('testimonial dialog preserves validation, submission, and persistence', asy
 test('testimonial dialog keeps optional details and uploaded photo', async ({
   page,
 }) => {
-  await page.goto('/community');
+  await page.goto('/');
   await page.getByRole('button', { name: 'Share Your Experience' }).click();
   const dialog = page.getByRole('dialog', { name: 'Share Your Experience' });
   await dialog.getByLabel('Name', { exact: false }).fill('Grace Nakiyemba');

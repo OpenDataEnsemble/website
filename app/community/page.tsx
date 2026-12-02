@@ -10,7 +10,6 @@ import {
 import { Icon } from '../../src/Icons';
 import LinkList from '../../src/LinkList';
 import PhotoWall from '../../src/PhotoWall';
-import Testimonials from '../../src/Testimonials';
 import {
   DOCS,
   FORUM,
@@ -155,8 +154,6 @@ export default function CommunityPage() {
           ))}
         </ol>
       </section>
-
-      <Testimonials />
 
       <section
         id="photo-wall"

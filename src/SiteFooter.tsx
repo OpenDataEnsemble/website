@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Brand from './Brand';
-import DemoButton from './DemoButton';
 import { Icon } from './Icons';
 import {
   DOCS,
@@ -28,9 +27,6 @@ export default function SiteFooter() {
               <h3>EXPLORE</h3>
               <Link href="/#platform">The platform</Link>
               <Link href="/about">About</Link>
-              <DemoButton>
-                Try the demo <Icon name="diagonal" size="var(--icon-size-xs)" />
-              </DemoButton>
             </div>
             <div>
               <h3>DOCS</h3>

@@ -5,10 +5,10 @@ test('reduced motion stops autoplay while previous and next still work', async (
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.install();
-  await page.goto('/community');
+  await page.goto('/');
   const track = page.locator('.testimonials-track');
   await expect(track).toBeVisible();
-  await page.getByRole('heading', { name: /Trusted by teams/ }).hover();
+  await page.getByRole('heading', { level: 1 }).hover();
 
   const initial = await track.evaluate((element) => element.style.transform);
   await page.clock.runFor(4000);
@@ -20,7 +20,7 @@ test('reduced motion stops autoplay while previous and next still work', async (
   await page.getByRole('button', { name: 'Previous testimonials' }).click();
   await expect(track).not.toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
   const previous = await track.evaluate((element) => element.style.transform);
-  await page.getByRole('heading', { name: /Trusted by teams/ }).hover();
+  await page.getByRole('heading', { level: 1 }).hover();
   await page.clock.runFor(4000);
   expect(await track.evaluate((element) => element.style.transform)).toBe(
     previous,
@@ -35,10 +35,10 @@ test('autoplay responds to motion preference changes without a reload', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.clock.install();
-  await page.goto('/community');
+  await page.goto('/');
   const track = page.locator('.testimonials-track');
   await expect(track).toBeVisible();
-  await page.getByRole('heading', { name: /Trusted by teams/ }).hover();
+  await page.getByRole('heading', { level: 1 }).hover();
   const moving = await track.evaluate((element) => element.style.transform);
   await page.clock.runFor(1000);
   expect(await track.evaluate((element) => element.style.transform)).not.toBe(

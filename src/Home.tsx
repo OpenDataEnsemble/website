@@ -1,15 +1,14 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import Demo from './Demo';
-import Link from 'next/link';
+import FieldGlobe from './FieldGlobe';
+import EventTeaser from './EventTeaser';
+import Testimonials from './Testimonials';
 import { BrandMark, Icon, type IconName } from './Icons';
-import Photo from './Photo';
+import LinkList from './LinkList';
 import { asset } from './asset';
-import { kampala2026, kampalaPhotos } from './events';
 import {
-  COMMUNITY_DAYS_VIDEO,
-  DOCS,
+  DOWNLOADS,
   FORUM,
   GITHUB,
   GITHUB_PORTAL,
@@ -74,35 +73,70 @@ const workflows: {
   },
 ];
 
-const features = [
+const moreLinks = [
   {
+    label: 'FIELD STUDIES',
     title: 'Great for longitudinal field studies',
     description:
       'ODE is a platform for building sophisticated data collection instruments.',
+    href: docs.whatIsOde,
+    cta: 'What is ODE',
   },
   {
+    label: 'YOUR FOCUS',
     title: 'Focus on what matters',
     description:
       'Spend your time designing your data collection instruments instead of building the infrastructure for it.',
+    href: docs.gettingStarted,
+    cta: 'Get started',
   },
   {
+    label: 'OPEN SOURCE',
     title: 'Cross platform & open source',
     description:
-      'ODE is available for Android and iOS. It is 100% FLOSS (Free/Libre Open Source Software) and focused on providing a great developer experience.',
+      'ODE is available for Android and iOS. It is 100% free and open source software, focused on a great developer experience.',
+    href: GITHUB,
+    cta: 'View on GitHub',
+  },
+];
+
+const involvedLinks = [
+  {
+    label: 'DEVELOPERS',
+    title: 'Are you a developer?',
+    description:
+      'Help us improve the ODE documentation, share a new idea or question on GitHub, or contribute to open source components.',
+    href: GITHUB,
+    cta: 'Contribute on GitHub',
+  },
+  {
+    label: 'RESEARCHERS',
+    title: 'Are you a researcher or data practitioner?',
+    description:
+      'Share your expertise on the Forum and give feedback on features and workflows.',
+    href: FORUM,
+    cta: 'Join the Forum',
   },
 ];
 
 function HeroVisual() {
   return (
-    <div className="hero-visual">
-      <figure className="hero-phone">
-        <img
-          src={asset('/screens/formulus-observations.jpg')}
-          alt="The Formulus app on a phone, showing a list of synced field observations"
-          width={520}
-          height={1069}
-        />
-      </figure>
+    <div
+      className="hero-visual"
+      aria-label="An illustrated connected globe with a sample field observation"
+    >
+      <FieldGlobe />
+      <img className="hero-avatar" src={asset('/brand/avatar.png')} alt="" />
+      <img className="hero-bird" src={asset('/brand/birdie.png')} alt="" />
+      <div className="sync-card">
+        <span className="sync-card-icon">
+          <Icon name="check" size="var(--icon-size-site-18)" />
+        </span>
+        <div>
+          <strong>Ready to sync</strong>
+          <span>When a connection returns.</span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -229,7 +263,6 @@ function WorkflowPreview({ active }: { active: number }) {
 }
 
 export default function Home() {
-  const [demoOpen, setDemoOpen] = useState(false);
   const [activeWorkflow, setActiveWorkflow] = useState(0);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const workflow = workflows[activeWorkflow];
@@ -252,52 +285,41 @@ export default function Home() {
 
   return (
     <>
-      <aside className="home-announcement" aria-label="Latest news">
-        <div className="container home-announcement-inner">
-          <span className="home-announcement-badge">Community Days</span>
-          <span>
-            {kampala2026.name}, {kampala2026.edition}: see what we built
-            together.
-          </span>
-          <span className="home-announcement-links">
-            <Link href={kampala2026.href}>
-              Read the recap <Icon name="arrow" size="var(--icon-size-sm)" />
-            </Link>
-            <a href={COMMUNITY_DAYS_VIDEO} target="_blank" rel="noreferrer">
-              Watch the video{' '}
-              <Icon name="diagonal" size="var(--icon-size-xs)" />
-            </a>
-          </span>
-        </div>
-      </aside>
-
       <section className="hero container" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <h1 id="hero-title" className="hero-title-statement">
-            A symphony of data instruments to support your data collection and
-            analysis.
+          <div className="hero-badge">
+            <span className="status-dot" /> OPEN SOURCE · OFFLINE FIRST{' '}
+            <Icon name="diagonal" size="var(--icon-size-site-13)" />
+          </div>
+          <h1 id="hero-title">
+            A symphony
+            <br />
+            of data
+            <br />
+            <span className="anywhere">
+              instruments
+              <svg
+                viewBox="0 0 470 22"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M5 15Q210-1 465 11M43 20Q260 7 405 17" />
+              </svg>
+            </span>
           </h1>
           <p className="hero-description">
-            Formulus stores observations on the phone.
-            <br className="desktop-break" /> Synkronus brings them together when
-            a connection returns.
+            to support your data collection and analysis.
+            <br className="desktop-break" /> Formulus stores observations on the
+            phone. Synkronus brings them together when a connection returns.
+          </p>
+          <p className="hero-subtext">
+            ODE is pronounced like “code”, without the “C.”
           </p>
           <div className="hero-actions">
-            <a
-              className="button button-lime"
-              href={DOCS}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Check out the documentation{' '}
+            <a className="button button-lime" href="#get-started">
+              Get the field tools{' '}
               <Icon name="diagonal" size="var(--icon-size-site-19)" />
             </a>
-            <button className="text-button" onClick={() => setDemoOpen(true)}>
-              <span className="play-icon">
-                <Icon name="play" size="var(--icon-size-xs)" />
-              </span>{' '}
-              See how it works
-            </button>
           </div>
           <div className="hero-footnote">
             <span>
@@ -305,8 +327,8 @@ export default function Home() {
               Offline-first
             </span>
             <span>
-              <Icon name="check" size="var(--icon-size-site-13)" /> Android
-              &amp; iOS
+              <Icon name="check" size="var(--icon-size-site-13)" />{' '}
+              Self-hostable
             </span>
             <span>
               <Icon name="check" size="var(--icon-size-site-13)" /> Open source
@@ -315,7 +337,6 @@ export default function Home() {
         </div>
         <HeroVisual />
       </section>
-
       <section
         className="purpose-strip"
         aria-label="Made for many kinds of fieldwork"
@@ -344,63 +365,25 @@ export default function Home() {
         </div>
       </section>
       <section
-        className="container section-space home-intro"
-        aria-labelledby="intro-title"
-      >
-        <span className="eyebrow">ABOUT ODE</span>
-        <h2 id="intro-title">The Open Data Ensemble</h2>
-        <p className="home-pronounce">
-          ODE is pronounced like “code”, without the “C.”
-        </p>
-        <p className="home-lead">
-          The Open Data Ensemble (ODE) is a comprehensive platform for building
-          sophisticated data collection instruments. It provides a collection of
-          open source technologies and resources that help you build and deploy
-          digital tools for mobile data collection. Together, we envision a
-          world where data collection is seamless, efficient, and accessible to
-          everyone, enabling better decision-making through high-quality data.
-        </p>
-      </section>
-
-      <section
-        className="container home-features"
-        aria-label="Why teams use ODE"
-      >
-        {features.map((feature) => (
-          <article className="home-feature" key={feature.title}>
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-          </article>
-        ))}
-      </section>
-
-      <section
         className="platform-section section-space container"
         id="platform"
         aria-labelledby="platform-title"
       >
         <div className="section-heading">
           <div>
-            <span className="eyebrow">THE PLATFORM</span>
-            <h2 id="platform-title">ODE Platform Demo</h2>
+            <span className="eyebrow">BETTER TOGETHER</span>
+            <h2 id="platform-title">
+              Different instruments.
+              <br />
+              <span className="serif-word">One ensemble.</span>
+            </h2>
           </div>
-          <div className="home-platform-intro">
-            <p>
-              ODE is flexible by design, and applications built using the ODE
-              framework support an exceptional range of features and data
-              collection scenarios. Explore our platform to see sample
-              configurations, data collection workflows, and more!
-            </p>
-            <a
-              className="inline-link"
-              href={docs.quickStart}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Explore Documentation{' '}
-              <Icon name="diagonal" size="var(--icon-size-site-17)" />
-            </a>
-          </div>
+          <p>
+            ODE is flexible by design, and applications built using the ODE
+            framework support an exceptional range of features and data
+            collection scenarios. The tools share one API, so you can collect,
+            sync, and export without switching stacks.
+          </p>
         </div>
         <div
           className="workflow-tabs"
@@ -465,6 +448,19 @@ export default function Home() {
             </a>
           </div>
           <div className="workflow-art">
+            <span className="workflow-art-grid" aria-hidden="true" />
+            <img
+              key={activeWorkflow}
+              className="workflow-mascot"
+              src={asset(
+                [
+                  '/brand/field.png',
+                  '/brand/developer.png',
+                  '/brand/planner.png',
+                ][activeWorkflow],
+              )}
+              alt=""
+            />
             <WorkflowPreview active={activeWorkflow} />
           </div>
         </div>
@@ -487,173 +483,110 @@ export default function Home() {
           </p>
         </div>
       </section>
-
       <section
-        className="container section-space home-split"
-        aria-labelledby="community-title"
+        className="container section-space page-section"
+        aria-labelledby="more-title"
       >
-        <figure className="home-split-media">
-          <Photo
-            photo={kampalaPhotos.table}
-            sizes="(max-width: 900px) 92vw, 46vw"
-            className="home-split-photo"
-          />
-          <figcaption>
-            {kampala2026.name}, {kampala2026.edition}.{' '}
-            <Link href={kampala2026.href}>See how the day went</Link>
-          </figcaption>
-        </figure>
-        <div className="home-split-copy">
-          <span className="eyebrow">COMMUNITY</span>
-          <h2 id="community-title">ODE Community</h2>
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">ABOUT ODE</span>
+            <h2 id="more-title">
+              The Open
+              <br />
+              <span className="serif-word">Data Ensemble.</span>
+            </h2>
+          </div>
           <p>
-            The ODE Community is a space for developers, data scientists,
-            researchers, and innovators to share knowledge, provide technical
-            assistance to other users, and explore new opportunities for
-            learning and collaboration.
+            A comprehensive platform for building sophisticated data collection
+            instruments. It provides a collection of open source technologies
+            and resources that help you build and deploy digital tools for
+            mobile data collection.
           </p>
+        </div>
+        <LinkList items={moreLinks} />
+      </section>
+      <EventTeaser />
+      <Testimonials />
+      <section
+        className="container section-space page-section"
+        aria-labelledby="involved-title"
+      >
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">GET INVOLVED</span>
+            <h2 id="involved-title">
+              Join the
+              <br />
+              <span className="serif-word">ODE Community.</span>
+            </h2>
+          </div>
           <p>
-            It features product updates and roadmaps, discussions about the
-            resources included in ODE, and more. We invite you to join us and
-            introduce yourself!
+            A space for developers, data scientists, researchers, and innovators
+            to share knowledge, help other users, and explore new opportunities
+            for learning and collaboration.
           </p>
-          <div className="home-actions">
+        </div>
+        <LinkList items={involvedLinks} />
+      </section>
+      <section
+        className="cta-section"
+        id="get-started"
+        aria-labelledby="cta-title"
+      >
+        <div className="container cta-inner">
+          <span className="eyebrow">
+            <span className="status-dot" /> GET THE TOOLS
+          </span>
+          <h2 id="cta-title">
+            Take ODE
+            <br />
+            <span className="serif-word">into the field.</span>
+          </h2>
+          <p>Read the docs, or download a release and try it on a device.</p>
+          <div className="cta-actions">
             <a
               className="button button-dark"
-              href={FORUM}
+              href={docs.gettingStarted}
               target="_blank"
               rel="noreferrer"
             >
-              Join the Community{' '}
+              Get started with ODE{' '}
               <Icon name="diagonal" size="var(--icon-size-site-19)" />
             </a>
             <a
               className="button button-outline"
-              href={GITHUB}
+              href={DOWNLOADS}
               target="_blank"
               rel="noreferrer"
             >
-              View on GitHub{' '}
-              <Icon name="diagonal" size="var(--icon-size-site-19)" />
+              Get the latest release{' '}
+              <Icon name="arrow" size="var(--icon-size-site-18)" />
             </a>
           </div>
-        </div>
-      </section>
-
-      <section
-        className="container section-space home-intro"
-        aria-labelledby="open-source-title"
-      >
-        <span className="eyebrow">OPEN SOURCE</span>
-        <h2 id="open-source-title">Creating Open Source Technology Together</h2>
-        <p className="home-lead">
-          Developers and designers in our open source community work together to
-          build and expand the technical components that power applications
-          built with the Open Data Ensemble, explore new integrations, and
-          create reference applications that serve as templates for the creation
-          of new data collection tools.
-        </p>
-        <p className="home-lead">
-          Want to join us or build a new integration? Check out our{' '}
-          <a href={GITHUB} target="_blank" rel="noreferrer">
-            GitHub
-          </a>{' '}
-          or join us on the{' '}
-          <a href={FORUM} target="_blank" rel="noreferrer">
-            Community Forum
-          </a>
-          !
-        </p>
-        <a
-          className="button button-outline"
-          href={DOCS}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Technical Overview{' '}
-          <Icon name="diagonal" size="var(--icon-size-site-19)" />
-        </a>
-      </section>
-
-      <section
-        className="container section-space home-involved"
-        id="get-started"
-        aria-labelledby="involved-title"
-      >
-        <span className="eyebrow">GET INVOLVED</span>
-        <h2 id="involved-title">Get Involved</h2>
-        <div className="home-involved-grid">
-          <article className="home-involved-card">
-            <h3>Are you a developer?</h3>
-            <ul>
-              <li>
-                Help us improve the ODE{' '}
-                <a href={DOCS} target="_blank" rel="noreferrer">
-                  documentation
-                </a>
-              </li>
-              <li>
-                <a href={GITHUB} target="_blank" rel="noreferrer">
-                  Share a new idea or question
-                </a>{' '}
-                on GitHub
-              </li>
-              <li>Contribute to open source components</li>
-            </ul>
-          </article>
-          <article className="home-involved-card">
-            <h3>Are you a researcher or data practitioner?</h3>
-            <ul>
-              <li>
-                <a href={FORUM} target="_blank" rel="noreferrer">
-                  Share your expertise
-                </a>{' '}
-                on the Forum
-              </li>
-              <li>
-                <a href="#newsletter">Sign up for the ODE newsletter</a> to get
-                the latest updates
-              </li>
-              <li>Provide feedback on features and workflows</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section
-        className="cta-section"
-        id="newsletter"
-        aria-labelledby="newsletter-title"
-      >
-        <div className="container cta-inner">
-          <span className="eyebrow">
-            <span className="status-dot" /> NEWSLETTER
-          </span>
-          <h2 id="newsletter-title">Stay updated on ODE</h2>
-          <p>Get updates on new releases, features, and community events.</p>
           <form
             className="newsletter-form"
             action={NEWSLETTER_FORM}
             method="post"
           >
-            <input
-              type="email"
-              name="email_address"
-              placeholder="Email address"
-              aria-label="Email address"
-              autoComplete="email"
-              required
-            />
-            <button className="button button-dark" type="submit">
-              Subscribe
-            </button>
+            <label htmlFor="newsletter-email">
+              Sign up for the ODE newsletter to get the latest updates.
+            </label>
+            <div>
+              <input
+                id="newsletter-email"
+                type="email"
+                name="email_address"
+                placeholder="Email address"
+                autoComplete="email"
+                required
+              />
+              <button className="button button-dark" type="submit">
+                Subscribe
+              </button>
+            </div>
           </form>
-          <p className="newsletter-note">
-            We respect your privacy. Unsubscribe at any time.
-          </p>
         </div>
       </section>
-      {demoOpen && <Demo onClose={() => setDemoOpen(false)} />}
     </>
   );
 }

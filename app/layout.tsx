@@ -60,49 +60,39 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const plexSans = localFont({
+const inter = localFont({
   src: [
     {
-      path: './fonts/IBMPlexSansVariable.woff2',
-      weight: '100 700',
+      path: './fonts/InterVariable.woff2',
+      weight: '100 900',
       style: 'normal',
     },
     {
-      path: './fonts/IBMPlexSansVariable-Italic.woff2',
-      weight: '100 700',
+      path: './fonts/InterVariable-Italic.woff2',
+      weight: '100 900',
       style: 'italic',
     },
   ],
   display: 'swap',
-  variable: '--font-plex',
+  variable: '--font-inter',
   fallback: [
     '-apple-system',
     'BlinkMacSystemFont',
     'Segoe UI',
     'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
     'Helvetica Neue',
     'sans-serif',
   ],
 });
 
-const plexMono = localFont({
-  src: [
-    { path: './fonts/IBMPlexMono-400.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/IBMPlexMono-500.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/IBMPlexMono-600.woff2', weight: '600', style: 'normal' },
-  ],
-  display: 'swap',
-  variable: '--font-plex-mono',
-  fallback: ['Consolas', 'monospace'],
-});
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${plexSans.variable} ${plexMono.variable}`}
-      data-scroll-behavior="smooth"
-    >
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main">
           Skip to content
