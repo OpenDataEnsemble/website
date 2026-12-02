@@ -4990,3 +4990,109 @@ body.modal-open .back-to-top {
 .section-heading > p {
   max-width: var(--size-400);
 }
+
+/* Homepage layout: centered hero, centered section headings, even spacing. */
+.hero.hero-centered {
+  padding-bottom: var(--spacing-16);
+}
+@media (max-width: 900px) {
+  .hero.hero-centered {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .hero-centered .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-centered .hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-centered .hero-visual {
+    width: min(100%, 620px);
+    margin-top: var(--spacing-10);
+  }
+}
+.home-section {
+  padding-block: var(--spacing-24);
+}
+.home-section + .home-section {
+  border-top: var(--border-width-thin) solid var(--line);
+}
+.home-section-heading {
+  max-width: 720px;
+  margin: 0 auto var(--spacing-12);
+  text-align: center;
+}
+.home-section-heading h2 {
+  margin-top: var(--spacing-4);
+}
+.home-section-heading > p {
+  margin-top: var(--spacing-4);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  color: var(--color-neutral-700);
+}
+.home-section-heading > .home-note {
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--muted);
+}
+.home-grid {
+  display: grid;
+  gap: var(--spacing-10);
+}
+.home-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.home-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6);
+}
+.home-grid h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+}
+.home-grid p {
+  margin-top: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: var(--color-neutral-700);
+}
+.home-card {
+  padding: var(--spacing-8);
+  border: var(--border-width-thin) solid var(--line);
+  border-radius: var(--border-radius-lg);
+}
+.home-card .inline-link {
+  margin-top: var(--spacing-5);
+}
+@media (max-width: 900px) {
+  .home-grid-3,
+  .home-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .home-section {
+    padding-block: var(--spacing-16);
+  }
+  .hero.hero-centered {
+    padding-top: var(--spacing-12);
+  }
+}
+.testimonials-section .section-heading {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--spacing-4);
+}
+.testimonials-section .section-heading > p {
+  max-width: none;
+}
+@media (max-width: 1150px) {
+  .header-download {
+    display: none;
+  }
+}

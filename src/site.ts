@@ -42,11 +42,7 @@ export const docs = {
   license: `${DOCS}/legal/open-source-license`,
 } as const;
 
-export const pageLinks = [
-  { href: '/about', label: 'About' },
-  { href: '/community', label: 'Community' },
-  { href: '/contact', label: 'Contact' },
-];
+export const pageLinks = [{ href: '/community', label: 'Community' }];
 
 export const faqs = [
   {

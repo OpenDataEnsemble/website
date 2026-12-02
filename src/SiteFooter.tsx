@@ -25,8 +25,8 @@ export default function SiteFooter() {
           <div className="footer-links">
             <div>
               <h3>EXPLORE</h3>
-              <Link href="/#platform">The platform</Link>
               <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
             </div>
             <div>
               <h3>DOCS</h3>
@@ -52,7 +52,6 @@ export default function SiteFooter() {
               <a href={FORUM} target="_blank" rel="noreferrer">
                 Forum
               </a>
-              <Link href="/contact">Contact</Link>
               <a href={GITHUB_CONTRIBUTING} target="_blank" rel="noreferrer">
                 Contribute
               </a>

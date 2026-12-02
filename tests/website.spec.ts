@@ -103,8 +103,12 @@ test('header, footer, and product links match the docs site', async ({
   await expect(
     navigation.getByRole('link', { name: 'Documentation' }),
   ).toHaveAttribute('href', `${origin}/docs`);
+  await expect(navigation.getByRole('link', { name: 'Forum' })).toHaveAttribute(
+    'href',
+    'https://forum.opendataensemble.org',
+  );
   await expect(
-    navigation.getByRole('link', { name: 'Downloads' }),
+    page.getByRole('link', { name: 'Download', exact: true }),
   ).toHaveAttribute('href', `${origin}/downloads`);
   await expect(
     page.getByRole('link', { name: 'Explore Formulus' }),
@@ -117,15 +121,6 @@ test('header, footer, and product links match the docs site', async ({
   await expect(
     page.getByRole('link', { name: 'Explore ODE Desktop' }),
   ).toHaveAttribute('href', `${origin}/docs/reference/ode-desktop`);
-  await expect(
-    page.getByRole('link', { name: 'Command-line tools' }),
-  ).toHaveAttribute('href', `${origin}/docs/reference/synkronus-cli`);
-  await expect(
-    page.getByRole('link', { name: 'One shared API' }),
-  ).toHaveAttribute(
-    'href',
-    `${origin}/docs/getting-started/architecture-overview`,
-  );
 
   const footer = page.getByRole('contentinfo');
   await expect(footer.getByRole('link', { name: 'Overview' })).toHaveAttribute(
@@ -336,19 +331,19 @@ test('each page has its own title and heading', async ({ page }) => {
 test('top navigation and footer reach every page', async ({ page }) => {
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   const footer = page.getByRole('contentinfo');
+  await page.goto('/');
+  await navigation
+    .getByRole('link', { name: 'Community', exact: true })
+    .click();
+  await expect(page).toHaveURL(at('/community'));
+  await expect(
+    navigation.getByRole('link', { name: 'Community', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
   for (const { name, path } of pages) {
-    await page.goto('/');
-    await navigation.getByRole('link', { name, exact: true }).click();
-    await expect(page).toHaveURL(at(path));
-    await expect(
-      navigation.getByRole('link', { name, exact: true }),
-    ).toHaveAttribute('aria-current', 'page');
     await page.goto('/');
     await footer.getByRole('link', { name, exact: true }).click();
     await expect(page).toHaveURL(at(path));
   }
-  await navigation.getByRole('link', { name: 'The platform' }).click();
-  await expect(page).toHaveURL(/\/#platform$/);
 });
 
 test('community page links to the Kampala 2026 event story', async ({
@@ -466,9 +461,11 @@ test('mobile navigation is usable', async ({ page }) => {
   await expect(navigation).not.toBeVisible();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(navigation).toBeVisible();
-  await navigation.getByRole('link', { name: 'The platform' }).click();
+  await navigation
+    .getByRole('link', { name: 'Community', exact: true })
+    .click();
   await expect(navigation).not.toBeVisible();
-  await expect(page).toHaveURL(/#platform$/);
+  await expect(page).toHaveURL(/\/community\/?$/);
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
   mkdirSync(screenshotDirectory, { recursive: true });
