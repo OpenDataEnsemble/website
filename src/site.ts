@@ -42,8 +42,6 @@ export const docs = {
   license: `${DOCS}/legal/open-source-license`,
 } as const;
 
-export const pageLinks = [{ href: '/community', label: 'Community' }];
-
 export const faqs = [
   {
     question: 'What is Open Data Ensemble?',

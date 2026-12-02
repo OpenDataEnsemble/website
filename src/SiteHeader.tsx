@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Brand from './Brand';
 import { Icon } from './Icons';
-import { DOCS, DOWNLOADS, FORUM, GITHUB, docs, pageLinks } from './site';
+import { DOCS, DOWNLOADS, FORUM, GITHUB, docs } from './site';
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,27 +32,34 @@ export default function SiteHeader() {
           }}
           id="main-navigation"
         >
-          {pageLinks.map((link) => (
+          <div className="nav-group">
             <Link
-              key={link.href}
-              href={link.href}
+              href="/community"
               aria-current={
-                pathname === link.href
+                pathname === '/community'
                   ? 'page'
-                  : pathname.startsWith(`${link.href}/`)
+                  : pathname.startsWith('/community/')
                     ? 'true'
                     : undefined
               }
             >
-              {link.label}
+              Community
             </Link>
-          ))}
+            <div className="nav-dropdown">
+              <Link href="/community">Overview</Link>
+              <Link href="/community#events">Events</Link>
+              <Link href="/community#get-involved">Get involved</Link>
+              <a href={FORUM} target="_blank" rel="noreferrer">
+                Forum
+              </a>
+              <a href={GITHUB} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
           <a href={DOCS} target="_blank" rel="noreferrer">
             Documentation{' '}
             <Icon name="diagonal" size="var(--icon-size-site-13)" />
-          </a>
-          <a href={FORUM} target="_blank" rel="noreferrer">
-            Forum <Icon name="diagonal" size="var(--icon-size-site-13)" />
           </a>
           <a
             className="mobile-start"

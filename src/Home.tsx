@@ -6,7 +6,7 @@ import EventTeaser from './EventTeaser';
 import Testimonials from './Testimonials';
 import { BrandMark, Icon, type IconName } from './Icons';
 import { asset } from './asset';
-import { DOWNLOADS, FORUM, GITHUB, NEWSLETTER_FORM, docs } from './site';
+import { DOCS, DOWNLOADS, FORUM, GITHUB, NEWSLETTER_FORM, docs } from './site';
 
 const workflows: {
   label: string;
@@ -67,19 +67,24 @@ const workflows: {
 
 const features = [
   {
-    title: 'Great for longitudinal field studies',
+    title: 'Custom apps, not just forms',
     description:
-      'ODE is a platform for building sophisticated data collection instruments.',
+      'Design your own screens, steps and logic, then send the app to every phone on your team.',
   },
   {
-    title: 'Focus on what matters',
+    title: 'Works offline',
     description:
-      'Spend your time designing your data collection instruments instead of building the infrastructure for it.',
+      'Collect without a signal. Everything is saved on the phone and syncs when you are back online.',
   },
   {
-    title: 'Cross platform & open source',
+    title: 'Built for long-term studies',
     description:
-      'ODE is available for Android and iOS. It is 100% free and open source software, focused on a great developer experience.',
+      'Follow the same people and places over months or years, visit after visit.',
+  },
+  {
+    title: 'Your data, your server',
+    description:
+      'Host it yourself and keep full control. ODE is free and open source.',
   },
 ];
 
@@ -254,13 +259,13 @@ export default function Home() {
         aria-labelledby="hero-title"
       >
         <div className="hero-copy">
-          <h1 id="hero-title">
-            A symphony
-            <br />
-            of data
-            <br />
+          <span className="eyebrow hero-eyebrow">
+            <span className="status-dot" /> A SYMPHONY OF DATA INSTRUMENTS
+          </span>
+          <h1 id="hero-title" className="hero-title-statement">
+            Open source tools for building your own{' '}
             <span className="anywhere">
-              instruments
+              data collection apps.
               <svg
                 viewBox="0 0 470 22"
                 preserveAspectRatio="none"
@@ -271,27 +276,26 @@ export default function Home() {
             </span>
           </h1>
           <p className="hero-description">
-            to support your data collection and analysis. Formulus stores
-            observations on the phone. Synkronus brings them together when a
-            connection returns.
+            Go beyond forms. Build an app that fits your work, use it offline on
+            Android and iOS, and sync to a server you control.
           </p>
           <div className="hero-actions">
             <a
               className="button button-lime"
-              href={docs.gettingStarted}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Get started{' '}
-              <Icon name="diagonal" size="var(--icon-size-site-19)" />
-            </a>
-            <a
-              className="button button-outline"
               href={DOWNLOADS}
               target="_blank"
               rel="noreferrer"
             >
               Download the app{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-19)" />
+            </a>
+            <a
+              className="button button-outline"
+              href={DOCS}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the documentation{' '}
               <Icon name="diagonal" size="var(--icon-size-site-19)" />
             </a>
           </div>
@@ -330,16 +334,13 @@ export default function Home() {
           <span className="eyebrow">ABOUT ODE</span>
           <h2 id="about-title">The Open Data Ensemble</h2>
           <p>
-            A comprehensive platform for building sophisticated data collection
-            instruments. It provides a collection of open source technologies
-            and resources that help you build and deploy digital tools for
-            mobile data collection.
-          </p>
-          <p className="home-note">
-            ODE is pronounced like “code”, without the “C.”
+            ODE (pronounced like “code”, without the “C”) is a set of open
+            source tools for building data collection apps and running them on
+            mobile devices. You design the app. ODE takes care of storage, sync
+            and the infrastructure behind it.
           </p>
         </div>
-        <div className="home-grid home-grid-3">
+        <div className="home-grid home-grid-4">
           {features.map((feature) => (
             <div className="home-grid-item" key={feature.title}>
               <h3>{feature.title}</h3>
@@ -355,17 +356,11 @@ export default function Home() {
         aria-labelledby="platform-title"
       >
         <div className="home-section-heading">
-          <span className="eyebrow">THE PLATFORM</span>
+          <span className="eyebrow">HOW IT WORKS</span>
           <h2 id="platform-title">
-            Different instruments.{' '}
-            <span className="serif-word">One ensemble.</span>
+            Build. Collect. <span className="serif-word">Sync.</span>
           </h2>
-          <p>
-            ODE is flexible by design, and applications built using the ODE
-            framework support an exceptional range of features and data
-            collection scenarios. The tools share one API, so you can collect,
-            sync, and export without switching stacks.
-          </p>
+          <p>Three tools that work together, from the field to your desk.</p>
         </div>
         <div
           className="workflow-tabs"
@@ -455,11 +450,10 @@ export default function Home() {
       >
         <div className="home-section-heading">
           <span className="eyebrow">GET INVOLVED</span>
-          <h2 id="involved-title">Join the ODE Community</h2>
+          <h2 id="involved-title">Get involved</h2>
           <p>
-            A space for developers, data scientists, researchers, and innovators
-            to share knowledge, help other users, and explore new opportunities
-            for learning and collaboration.
+            There is a place for you whether you write code, run studies, or
+            collect data in the field.
           </p>
         </div>
         <div className="home-grid home-grid-2">
@@ -500,26 +494,26 @@ export default function Home() {
       <section className="cta-section" aria-labelledby="cta-title">
         <div className="container cta-inner">
           <h2 id="cta-title">
-            Take ODE <span className="serif-word">into the field.</span>
+            Open source tools for building your own{' '}
+            <span className="serif-word">data collection apps.</span>
           </h2>
-          <p>Read the docs, or download a release and try it on a device.</p>
           <div className="cta-actions">
             <a
               className="button button-dark"
-              href={docs.gettingStarted}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Get started with ODE{' '}
-              <Icon name="diagonal" size="var(--icon-size-site-19)" />
-            </a>
-            <a
-              className="button button-outline"
               href={DOWNLOADS}
               target="_blank"
               rel="noreferrer"
             >
-              Get the latest release{' '}
+              Download the app{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-19)" />
+            </a>
+            <a
+              className="button button-outline"
+              href={DOCS}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the documentation{' '}
               <Icon name="diagonal" size="var(--icon-size-site-19)" />
             </a>
           </div>

@@ -20,7 +20,7 @@ test('loads the landing page without browser errors', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('ODE · Open Data Ensemble');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'A symphonyof datainstruments',
+    'Open source tools for building your own data collection apps.',
   );
   await expect(
     page.getByRole('navigation', { name: 'Main navigation' }),
@@ -84,13 +84,10 @@ test('all internal navigation links have real targets', async ({ page }) => {
     );
   expect(broken).toEqual([]);
   await expect(
-    page.getByRole('link', { name: 'Get started with ODE' }),
-  ).toHaveAttribute(
-    'href',
-    'https://opendataensemble.org/docs/getting-started',
-  );
+    page.getByRole('link', { name: 'Read the documentation' }).first(),
+  ).toHaveAttribute('href', 'https://opendataensemble.org/docs');
   await expect(
-    page.getByRole('link', { name: 'Get the latest release' }),
+    page.getByRole('link', { name: 'Download the app' }).first(),
   ).toHaveAttribute('href', 'https://opendataensemble.org/downloads');
 });
 
@@ -103,10 +100,17 @@ test('header, footer, and product links match the docs site', async ({
   await expect(
     navigation.getByRole('link', { name: 'Documentation' }),
   ).toHaveAttribute('href', `${origin}/docs`);
+  await navigation
+    .getByRole('link', { name: 'Community', exact: true })
+    .hover();
   await expect(navigation.getByRole('link', { name: 'Forum' })).toHaveAttribute(
     'href',
     'https://forum.opendataensemble.org',
   );
+  await expect(
+    navigation.getByRole('link', { name: 'Events' }),
+  ).toHaveAttribute('href', '/community/#events');
+  await page.mouse.move(0, 400);
   await expect(
     page.getByRole('link', { name: 'Download', exact: true }),
   ).toHaveAttribute('href', `${origin}/downloads`);
