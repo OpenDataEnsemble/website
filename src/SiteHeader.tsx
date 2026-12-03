@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Brand from './Brand';
 import { Icon } from './Icons';
-import { DOCS, DOWNLOADS, GITHUB, pageLinks } from './site';
+import { DOCS, DOWNLOADS, FORUM, GITHUB, docs } from './site';
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,32 +32,51 @@ export default function SiteHeader() {
           }}
           id="main-navigation"
         >
-          <Link href="/#platform">The platform</Link>
-          {pageLinks.map((link) => (
+          <div className="nav-group">
             <Link
-              key={link.href}
-              href={link.href}
+              href="/community"
               aria-current={
-                pathname === link.href
+                pathname === '/community'
                   ? 'page'
-                  : pathname.startsWith(`${link.href}/`)
+                  : pathname.startsWith('/community/')
                     ? 'true'
                     : undefined
               }
             >
-              {link.label}
+              Community
             </Link>
-          ))}
+            <div className="nav-dropdown">
+              <Link href="/community">Overview</Link>
+              <Link href="/community#events">Events</Link>
+              <Link href="/community#get-involved">Get involved</Link>
+              <a href={FORUM} target="_blank" rel="noreferrer">
+                Forum
+              </a>
+              <a href={GITHUB} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
           <a href={DOCS} target="_blank" rel="noreferrer">
             Documentation{' '}
             <Icon name="diagonal" size="var(--icon-size-site-13)" />
           </a>
-          <a href={DOWNLOADS} target="_blank" rel="noreferrer">
-            Downloads <Icon name="diagonal" size="var(--icon-size-site-13)" />
+          <a
+            className="mobile-start"
+            href={DOWNLOADS}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download <Icon name="diagonal" size="var(--icon-size-sm)" />
           </a>
-          <Link className="mobile-start" href="/#get-started">
+          <a
+            className="mobile-start"
+            href={docs.gettingStarted}
+            target="_blank"
+            rel="noreferrer"
+          >
             Get started <Icon name="diagonal" size="var(--icon-size-sm)" />
-          </Link>
+          </a>
         </nav>
         <a
           className="header-github"
@@ -68,9 +87,22 @@ export default function SiteHeader() {
         >
           <Icon name="github" size="var(--icon-size-site-21)" />
         </a>
-        <Link className="button button-dark header-cta" href="/#get-started">
+        <a
+          className="button button-outline header-cta header-download"
+          href={DOWNLOADS}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Download
+        </a>
+        <a
+          className="button button-dark header-cta"
+          href={docs.gettingStarted}
+          target="_blank"
+          rel="noreferrer"
+        >
           Get started <Icon name="diagonal" size="var(--icon-size-sm)" />
-        </Link>
+        </a>
         <button
           id="menu-toggle"
           className="icon-button menu-toggle"

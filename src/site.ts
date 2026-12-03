@@ -11,6 +11,8 @@ export const LINKEDIN = 'https://www.linkedin.com/company/opendataensemble';
 export const TIKTOK = 'https://www.tiktok.com/@opendataensemble';
 export const SECURITY_EMAIL = 'security@opendataensemble.org';
 export const HELLO_EMAIL = 'hello@opendataensemble.org';
+export const NEWSLETTER_FORM =
+  'https://app.kit.com/forms/8427451/subscriptions';
 export const GROUNDBREAKER = 'https://groundbreaker.org/';
 
 export const GITHUB_CONTRIBUTING = `${GITHUB_WEBSITE}/blob/main/CONTRIBUTING.md`;
@@ -39,12 +41,6 @@ export const docs = {
   accountDeletion: `${DOCS}/legal/formulus-account-deletion`,
   license: `${DOCS}/legal/open-source-license`,
 } as const;
-
-export const pageLinks = [
-  { href: '/about', label: 'About' },
-  { href: '/community', label: 'Community' },
-  { href: '/contact', label: 'Contact' },
-];
 
 export const faqs = [
   {

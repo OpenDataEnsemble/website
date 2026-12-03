@@ -2,13 +2,11 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react';
 import FieldGlobe from './FieldGlobe';
-import Demo from './Demo';
 import EventTeaser from './EventTeaser';
 import Testimonials from './Testimonials';
 import { BrandMark, Icon, type IconName } from './Icons';
-import LinkList from './LinkList';
 import { asset } from './asset';
-import { DOWNLOADS, GITHUB_PORTAL, docs } from './site';
+import { DOCS, DOWNLOADS, FORUM, GITHUB, NEWSLETTER_FORM, docs } from './site';
 
 const workflows: {
   label: string;
@@ -67,135 +65,38 @@ const workflows: {
   },
 ];
 
-const moreLinks = [
+const features = [
   {
-    label: 'ABOUT',
-    title: 'What ODE is',
+    title: 'Custom apps, not just forms',
     description:
-      'The tools in the ensemble, why they exist, and answers to common questions.',
-    href: '/about',
-    cta: 'Read about ODE',
+      'Design your own screens, steps and logic, then send the app to every phone on your team.',
   },
   {
-    label: 'COMMUNITY',
-    title: 'People around the tools',
+    title: 'Works offline',
     description:
-      'Events, the forum, and ways to contribute code, docs, or testing.',
-    href: '/community',
-    cta: 'Meet the community',
+      'Collect without a signal. Everything is saved on the phone and syncs when you are back online.',
   },
   {
-    label: 'CONTACT',
-    title: 'Questions, bugs, security',
+    title: 'Built for long-term studies',
     description:
-      'The forum, GitHub issues, and a private address for security reports.',
-    href: '/contact',
-    cta: 'Get in touch',
+      'Follow the same people and places over months or years, visit after visit.',
+  },
+  {
+    title: 'Your data, your server',
+    description:
+      'Host it yourself and keep full control. ODE is free and open source.',
   },
 ];
 
-function HeroVisual({ onDemo }: { onDemo: () => void }) {
+function HeroVisual() {
   return (
     <div
       className="hero-visual"
-      aria-label="An illustrated connected globe with a sample field observation"
+      aria-label="An illustrated globe with the ODE giraffe"
     >
-      <div className="visual-coordinate coordinate-top">
-        00° 20′ 51.4″ N <span>↗</span>
-      </div>
-      <div className="visual-orbit-label">WORKS BEYOND THE SIGNAL</div>
       <FieldGlobe />
       <img className="hero-avatar" src={asset('/brand/avatar.png')} alt="" />
       <img className="hero-bird" src={asset('/brand/birdie.png')} alt="" />
-      <div className="field-tag">
-        <span className="status-dot" />
-        <span>
-          Made for the world
-          <br />
-          <strong>outside your Wi-Fi.</strong>
-        </span>
-        <Icon name="globe" size="var(--icon-size-site-30)" />
-      </div>
-      <div className="globe-pin pin-one">
-        <Icon name="pin" size="var(--icon-size-site-18)" />
-        <span>Kampala, UG</span>
-      </div>
-      <div className="globe-pin pin-two">
-        <span className="tiny-dot" />
-        <span>Collecting out there</span>
-      </div>
-      <button
-        className="observation-card"
-        onClick={onDemo}
-        aria-label="Try the offline field observation demo"
-      >
-        <div className="observation-card-top">
-          <span className="observation-icon">
-            <Icon name="leaf" size="var(--icon-size-site-22)" />
-          </span>
-          <div>
-            <strong>Field observation</strong>
-            <span>Sample pin · Kampala</span>
-          </div>
-          <Icon name="diagonal" size="var(--icon-size-site-17)" />
-        </div>
-        <div className="observation-map" aria-hidden="true">
-          <svg viewBox="0 0 320 104" preserveAspectRatio="xMidYMid slice">
-            <rect width="320" height="104" fill="var(--color-neutral-white)" />
-            <path
-              d="M-10 82C38 23 48 87 94 36S165 4 201 44 280 10 340 39M-10 107C43 49 56 112 104 60S172 29 210 65 284 32 340 65"
-              fill="none"
-              stroke="var(--color-site-d3dec1)"
-              strokeWidth="var(--stroke-site-20)"
-            />
-            <path
-              d="m-20 13 85 29 47-16 97 61 119-16"
-              stroke="var(--color-site-fffef6)"
-              strokeWidth="var(--stroke-site-7)"
-              fill="none"
-            />
-            <path
-              d="m240-10-20 45 28 31-12 46"
-              stroke="var(--color-site-c5d9df)"
-              strokeWidth="var(--stroke-site-9)"
-              fill="none"
-            />
-            <path
-              d="m95 119 16-64 65-38 9-27"
-              stroke="var(--color-site-fffef6)"
-              strokeWidth="var(--stroke-site-4)"
-              fill="none"
-            />
-            <circle
-              cx="153"
-              cy="49"
-              r="18"
-              fill="var(--color-brand-primary-500)"
-              opacity="var(--opacity-site-0-14)"
-            />
-            <circle
-              cx="153"
-              cy="49"
-              r="8"
-              fill="var(--color-brand-primary-800)"
-              stroke="var(--color-neutral-white)"
-              strokeWidth="var(--stroke-site-3)"
-            />
-          </svg>
-          <span>
-            <Icon name="pin" size="var(--icon-size-site-11)" /> 0.3476° N,
-            32.5825° E
-          </span>
-        </div>
-        <div className="observation-card-bottom">
-          <span>
-            <span className="status-dot" /> Saved on device
-          </span>
-          <span>
-            <Icon name="offline" size="var(--icon-size-site-13)" /> Offline
-          </span>
-        </div>
-      </button>
       <div className="sync-card">
         <span className="sync-card-icon">
           <Icon name="check" size="var(--icon-size-site-18)" />
@@ -205,15 +106,6 @@ function HeroVisual({ onDemo }: { onDemo: () => void }) {
           <span>When a connection returns.</span>
         </div>
       </div>
-      <div className="visual-coordinate coordinate-bottom">
-        SAVED ON DEVICE <span>✳</span>
-      </div>
-      <span className="visual-spark spark-one" aria-hidden="true">
-        ✳
-      </span>
-      <span className="visual-spark spark-two" aria-hidden="true">
-        +
-      </span>
     </div>
   );
 }
@@ -340,7 +232,6 @@ function WorkflowPreview({ active }: { active: number }) {
 }
 
 export default function Home() {
-  const [demoOpen, setDemoOpen] = useState(false);
   const [activeWorkflow, setActiveWorkflow] = useState(0);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const workflow = workflows[activeWorkflow];
@@ -363,19 +254,18 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero container" aria-labelledby="hero-title">
+      <section
+        className="hero hero-centered container"
+        aria-labelledby="hero-title"
+      >
         <div className="hero-copy">
-          <div className="hero-badge">
-            <span className="status-dot" /> OPEN SOURCE · OFFLINE FIRST{' '}
-            <Icon name="diagonal" size="var(--icon-size-site-13)" />
-          </div>
-          <h1 id="hero-title">
-            Good data.
-            <br />
-            From the field.
-            <br />
+          <span className="eyebrow hero-eyebrow">
+            <span className="status-dot" /> A SYMPHONY OF DATA INSTRUMENTS
+          </span>
+          <h1 id="hero-title" className="hero-title-statement">
+            Open source tools for building your own{' '}
             <span className="anywhere">
-              Offline.
+              data collection apps.
               <svg
                 viewBox="0 0 470 22"
                 preserveAspectRatio="none"
@@ -386,49 +276,31 @@ export default function Home() {
             </span>
           </h1>
           <p className="hero-description">
-            Formulus stores observations on the phone.
-            <br className="desktop-break" /> Synkronus brings them together when
-            a connection returns.
-          </p>
-          <p className="hero-subtext">
-            Open-source tools for field data collection.
-            <br className="desktop-break" /> Host them yourself, or start from
-            the docs.
+            Go beyond forms. Build an app that fits your work, use it offline on
+            Android and iOS, and sync to a server you control.
           </p>
           <div className="hero-actions">
-            <a className="button button-lime" href="#get-started">
-              Get the field tools{' '}
+            <a
+              className="button button-lime"
+              href={DOWNLOADS}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Download the app{' '}
               <Icon name="diagonal" size="var(--icon-size-site-19)" />
             </a>
-            <button className="text-button" onClick={() => setDemoOpen(true)}>
-              <span className="play-icon">
-                <Icon name="play" size="var(--icon-size-xs)" />
-              </span>{' '}
-              See how it works
-            </button>
-          </div>
-          <div className="hero-footnote">
-            <span>
-              <Icon name="check" size="var(--icon-size-site-13)" />{' '}
-              Offline-first
-            </span>
-            <span>
-              <Icon name="check" size="var(--icon-size-site-13)" />{' '}
-              Self-hostable
-            </span>
-            <span>
-              <Icon name="check" size="var(--icon-size-site-13)" /> Open source
-            </span>
+            <a
+              className="button button-outline"
+              href={DOCS}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the documentation{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-19)" />
+            </a>
           </div>
         </div>
-        <HeroVisual onDemo={() => setDemoOpen(true)} />
-        <div className="hero-bottom">
-          <span>OFFLINE IN THE FIELD. YOUR SERVER WHEN YOU GET BACK.</span>
-          <a href="#platform" aria-label="Explore the platform">
-            <span>THE PLATFORM</span>
-            <Icon name="arrow" size="var(--icon-size-site-17)" />
-          </a>
-        </div>
+        <HeroVisual />
       </section>
       <section
         className="purpose-strip"
@@ -457,28 +329,38 @@ export default function Home() {
           </span>
         </div>
       </section>
+      <section className="container home-section" aria-labelledby="about-title">
+        <div className="home-section-heading">
+          <span className="eyebrow">ABOUT ODE</span>
+          <h2 id="about-title">The Open Data Ensemble</h2>
+          <p>
+            ODE (pronounced like “code”, without the “C”) is a set of open
+            source tools for building data collection apps and running them on
+            mobile devices. You design the app. ODE takes care of storage, sync
+            and the infrastructure behind it.
+          </p>
+        </div>
+        <div className="home-grid home-grid-4">
+          {features.map((feature) => (
+            <div className="home-grid-item" key={feature.title}>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section
-        className="platform-section section-space container"
+        className="platform-section home-section container"
         id="platform"
         aria-labelledby="platform-title"
       >
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">
-              <span className="section-number">01 /</span> BETTER TOGETHER
-            </span>
-            <h2 id="platform-title">
-              Different instruments.
-              <br />
-              <span className="serif-word">One ensemble.</span>
-            </h2>
-          </div>
-          <p>
-            From a first observation to a dataset you can use. <br />
-            The tools share one API,
-            <br className="desktop-break" /> so you can collect, sync, and
-            export without switching stacks.
-          </p>
+        <div className="home-section-heading">
+          <span className="eyebrow">HOW IT WORKS</span>
+          <h2 id="platform-title">
+            Build. Collect. <span className="serif-word">Sync.</span>
+          </h2>
+          <p>Three tools that work together, from the field to your desk.</p>
         </div>
         <div
           className="workflow-tabs"
@@ -557,98 +439,108 @@ export default function Home() {
               alt=""
             />
             <WorkflowPreview active={activeWorkflow} />
-            <span className="workflow-art-note">
-              <span className="status-dot" /> BUILT FOR FIELD WORK
-            </span>
           </div>
         </div>
-        <div className="platform-note">
-          <Icon name="code" size="var(--icon-size-site-17)" />
-          <p>
-            Also part of the ensemble.{' '}
-            <a href={GITHUB_PORTAL} target="_blank" rel="noreferrer">
-              Web Portal <Icon name="diagonal" size="var(--icon-size-xs)" />
-            </a>
-            <span>·</span>
-            <a href={docs.synkronusCli} target="_blank" rel="noreferrer">
-              Command-line tools{' '}
-              <Icon name="diagonal" size="var(--icon-size-xs)" />
-            </a>
-            <span>·</span>
-            <a href={docs.architecture} target="_blank" rel="noreferrer">
-              One shared API <Icon name="diagonal" size="var(--icon-size-xs)" />
-            </a>
-          </p>
-        </div>
-      </section>
-      <section
-        className="container section-space page-section"
-        aria-labelledby="more-title"
-      >
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">
-              <span className="section-number">02 /</span> GET TO KNOW US
-            </span>
-            <h2 id="more-title">
-              There’s more
-              <br />
-              <span className="serif-word">to the ensemble.</span>
-            </h2>
-          </div>
-          <p>
-            Who we are, how to take part, <br />
-            and where to find us.
-          </p>
-        </div>
-        <LinkList items={moreLinks} />
       </section>
       <EventTeaser />
       <Testimonials />
       <section
-        className="cta-section"
-        id="get-started"
-        aria-labelledby="cta-title"
+        className="container home-section"
+        aria-labelledby="involved-title"
       >
-        <div className="container cta-inner">
-          <span className="eyebrow">
-            <span className="status-dot" /> GET THE TOOLS
-          </span>
-          <h2 id="cta-title">
-            Take ODE
-            <br />
-            <span className="serif-word">into the field.</span>
-          </h2>
-          <p>Read the docs, or download a release and try it on a device.</p>
-          <div className="cta-actions">
+        <div className="home-section-heading">
+          <span className="eyebrow">GET INVOLVED</span>
+          <h2 id="involved-title">Get involved</h2>
+          <p>
+            There is a place for you whether you write code, run studies, or
+            collect data in the field.
+          </p>
+        </div>
+        <div className="home-grid home-grid-2">
+          <div className="home-card">
+            <h3>Are you a developer?</h3>
+            <p>
+              Help us improve the ODE documentation, share a new idea or
+              question on GitHub, or contribute to open source components.
+            </p>
             <a
-              className="button button-dark"
-              href={docs.gettingStarted}
+              className="inline-link"
+              href={GITHUB}
               target="_blank"
               rel="noreferrer"
             >
-              Get started with ODE{' '}
-              <Icon name="diagonal" size="var(--icon-size-site-19)" />
+              Contribute on GitHub{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-17)" />
             </a>
+          </div>
+          <div className="home-card">
+            <h3>Are you a researcher or data practitioner?</h3>
+            <p>
+              Share your expertise on the Forum and give feedback on features
+              and workflows.
+            </p>
             <a
-              className="button button-outline"
+              className="inline-link"
+              href={FORUM}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Join the Forum{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-17)" />
+            </a>
+          </div>
+        </div>
+      </section>
+      <section className="cta-section" aria-labelledby="cta-title">
+        <div className="container cta-inner">
+          <h2 id="cta-title">
+            Open source tools for building your own{' '}
+            <span className="serif-word">data collection apps.</span>
+          </h2>
+          <div className="cta-actions">
+            <a
+              className="button button-dark"
               href={DOWNLOADS}
               target="_blank"
               rel="noreferrer"
             >
-              Get the latest release{' '}
-              <Icon name="arrow" size="var(--icon-size-site-18)" />
+              Download the app{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-19)" />
+            </a>
+            <a
+              className="button button-outline"
+              href={DOCS}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the documentation{' '}
+              <Icon name="diagonal" size="var(--icon-size-site-19)" />
             </a>
           </div>
-          <span className="cta-decoration decoration-one" aria-hidden="true">
-            ✳
-          </span>
-          <span className="cta-decoration decoration-two" aria-hidden="true">
-            ✳
-          </span>
+          <form
+            className="newsletter-form"
+            action={NEWSLETTER_FORM}
+            method="post"
+          >
+            <label htmlFor="newsletter-email">
+              Sign up for the ODE newsletter to get the latest updates.
+            </label>
+            <div>
+              <input
+                id="newsletter-email"
+                type="email"
+                name="email_address"
+                placeholder="Email address"
+                autoComplete="email"
+                required
+              />
+              <button className="button button-dark" type="submit">
+                Subscribe
+              </button>
+            </div>
+          </form>
         </div>
       </section>
-      {demoOpen && <Demo onClose={() => setDemoOpen(false)} />}
     </>
   );
 }

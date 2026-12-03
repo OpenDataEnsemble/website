@@ -129,6 +129,7 @@ export default function CommunityPage() {
       </section>
 
       <section
+        id="events"
         className="container section-space page-section"
         aria-labelledby="events-title"
       >
@@ -186,6 +187,7 @@ export default function CommunityPage() {
       </section>
 
       <section
+        id="get-involved"
         className="container section-space page-section"
         aria-labelledby="help-title"
       >

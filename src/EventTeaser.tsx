@@ -23,17 +23,15 @@ export default function EventTeaser() {
       </div>
       <div className="event-teaser-copy">
         <span className="eyebrow">
-          <span className="status-dot" /> FROM THE COMMUNITY
+          <span className="status-dot" /> COMMUNITY
         </span>
         <h2 id="event-teaser-title">
-          We met in Kampala.
-          <br />
-          <span className="serif-word">And we built things.</span>
+          Built <span className="serif-word">in the open.</span>
         </h2>
         <p>
-          {kampala2026.name}, {kampala2026.edition}: a day at the{' '}
-          {kampala2026.venue} with {kampala2026.partner.name}, learning the
-          tools, building in groups, and sharing what we made.
+          Developers, researchers and field teams build ODE together. Join the
+          forum, contribute on GitHub, or come to a Community Day, like{' '}
+          {kampala2026.name} in Kampala.
         </p>
         <Link className="inline-link" href={kampala2026.href}>
           See how the day went{' '}

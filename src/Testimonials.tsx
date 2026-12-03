@@ -205,9 +205,7 @@ export default function Testimonials() {
       >
         <div className="section-heading">
           <div>
-            <span className="eyebrow">
-              <span className="section-number">03 /</span> REAL VOICES
-            </span>
+            <span className="eyebrow">REAL VOICES</span>
             <h2 id="testimonials-title">
               Trusted by teams
               <br />
