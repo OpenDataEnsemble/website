@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/about/',
     '/community/',
+    '/community/testing/',
     '/community/kampala-2026/',
     '/stories/',
     '/contact/',

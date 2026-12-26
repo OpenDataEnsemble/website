@@ -59,8 +59,8 @@ const waysToHelp = [
     title: 'Try it and tell us what breaks',
     description:
       'Run the apps, sync some data, and report anything that breaks or feels rough.',
-    href: GITHUB_ISSUES,
-    cta: 'Report an issue',
+    href: '/community/testing/',
+    cta: 'Find a testing round',
   },
   {
     label: 'FORUM',

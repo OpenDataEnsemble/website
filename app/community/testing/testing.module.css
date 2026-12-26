@@ -1,0 +1,19 @@
+.content {
+  max-width: 72ch;
+  margin-inline: auto;
+  line-height: var(--font-line-height-site-1-85);
+}
+
+.content section {
+  margin-top: var(--spacing-6);
+}
+
+.content p,
+.content ul {
+  margin-top: var(--spacing-3);
+}
+
+.content a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
