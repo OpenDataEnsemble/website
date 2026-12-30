@@ -474,8 +474,8 @@ test('header, footer, and product links match the docs site', async ({
     `${GITHUB_ISSUES}?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`,
   );
   await expect(
-    page.getByRole('link', { name: /Report an issue/ }),
-  ).toHaveAttribute('href', GITHUB_ISSUES);
+    page.getByRole('link', { name: /Find a testing round/ }),
+  ).toHaveAttribute('href', '/community/testing/');
   await expect(
     page.getByRole('link', { name: /Read the contributing guide/ }),
   ).toHaveAttribute('href', GITHUB_CONTRIBUTING);
@@ -1388,6 +1388,7 @@ test('robots and sitemap expose the public site routes', async ({
     `${PUBLIC_SITE_URL}/`,
     `${PUBLIC_SITE_URL}/about/`,
     `${PUBLIC_SITE_URL}/community/`,
+    `${PUBLIC_SITE_URL}/community/testing/`,
     `${PUBLIC_SITE_URL}/community/kampala-2026/`,
     `${PUBLIC_SITE_URL}/stories/`,
     `${PUBLIC_SITE_URL}/contact/`,
@@ -2187,7 +2188,7 @@ for (const width of [390, 1440]) {
     await documentation.focus();
     await page.keyboard.press('Tab');
     await expect(
-      contributions.getByRole('link', { name: /Report an issue/ }),
+      contributions.getByRole('link', { name: /Find a testing round/ }),
     ).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(documentation).toBeFocused();
